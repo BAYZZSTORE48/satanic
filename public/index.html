@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOCKTUNE</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#000;font-family:ui-monospace,Menlo,Consolas,monospace;padding-bottom:140px;min-height:100vh}
+#bg{position:fixed;inset:0;z-index:-1}
+#app{max-width:560px;margin:auto}
+.pad{padding:16px}.c{text-align:center}.c>*{margin-bottom:10px}
+h1,h2,h3{text-transform:uppercase;letter-spacing:1px}h3{margin:14px 0 8px;font-size:.9rem}
+svg{width:20px;height:20px;fill:currentColor;vertical-align:middle}
+.box{background:#fff;border:2px solid #000;box-shadow:5px 5px 0 #000}
+.p{padding:10px;margin-bottom:12px}
+input,select{width:100%;padding:11px;border:2px solid #000;background:#fff;font:inherit;margin-bottom:8px;border-radius:0}
+.btn{background:#000;color:#fff;border:2px solid #000;padding:11px 16px;font:inherit;cursor:pointer;box-shadow:4px 4px 0 #777;width:100%;margin-bottom:8px;text-transform:uppercase}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #777}.sm{width:auto}
+.row{display:flex;gap:8px}.err{color:#000;font-size:.8rem;min-height:1em}
+.logo{width:42px;height:42px;border:2px solid #000;box-shadow:4px 4px 0 #000;background:#fff;display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}.logo.big{width:72px;height:72px;margin:auto}.logo.big svg{width:34px}
+.top{padding:16px 16px 14px}
+.strip{background:#000;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;margin:6px 0 18px}
+.mq{display:inline-block;animation:mq 14s linear infinite}.mq span{padding-right:40px;text-transform:uppercase;letter-spacing:2px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.bn{display:flex;gap:16px;overflow-x:auto;padding:4px 16px 14px;scroll-snap-type:x mandatory}
+.banner{position:relative;flex:0 0 82%;height:150px;border:2px solid #000;box-shadow:6px 6px 0 #000;background:#fff center/cover;scroll-snap-align:center;display:flex;align-items:flex-end}
+.banner i{position:absolute;inset:7px;pointer-events:none;background:
+linear-gradient(#000,#000) 0 0/16px 3px,linear-gradient(#000,#000) 0 0/3px 16px,
+linear-gradient(#000,#000) 100% 0/16px 3px,linear-gradient(#000,#000) 100% 0/3px 16px,
+linear-gradient(#000,#000) 0 100%/16px 3px,linear-gradient(#000,#000) 0 100%/3px 16px,
+linear-gradient(#000,#000) 100% 100%/16px 3px,linear-gradient(#000,#000) 100% 100%/3px 16px;background-repeat:no-repeat;filter:drop-shadow(1px 1px 0 #fff)}
+.bt{background:#000;color:#fff;padding:8px 12px;width:100%}.bt b{display:block}.bt small{opacity:.8}
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px 18px 18px}
+.g{padding:18px;font:inherit;font-weight:700;text-transform:uppercase;cursor:pointer}
+.g:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+#nav{position:fixed;left:0;right:0;bottom:12px;display:none;justify-content:center;gap:10px;z-index:5}
+#nav button{width:76px;height:38px;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer;color:#000}
+#nav button.on{background:#000;color:#fff}
+.sb{display:flex;align-items:center;gap:8px;padding:0 12px;margin-bottom:14px}.sb input{border:0;margin:0}.sb input:focus{outline:0}
+.it{display:flex;gap:10px;align-items:center;padding:8px;margin-bottom:12px;cursor:pointer}
+.it img{width:96px;height:54px;object-fit:cover;border:2px solid #000;flex:0 0 96px}
+.it .i{flex:1;min-width:0}.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem}
+.it small{color:#555}.it .ic{flex:0 0 28px;display:grid;place-items:center;height:28px}
+.hr{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:2px solid #000;cursor:pointer}.hr span{flex:1}
+.av{width:96px;height:96px;border:2px solid #000;box-shadow:5px 5px 0 #000;margin:auto;display:grid;place-items:center;background:#fff;overflow:hidden;cursor:pointer}
+.av img{width:100%;height:100%;object-fit:cover}.av svg{width:44px;height:44px}
+h2 svg{margin-left:6px}.tabs{display:flex}.tabs button{flex:1;padding:10px;border:2px solid #000;background:#fff;font:inherit;cursor:pointer}.tabs .on{background:#000;color:#fff}
+.or{font-size:.8rem}
+#bar{position:fixed;left:0;right:0;bottom:64px;display:none;z-index:4}
+#bar.show{display:block}
+.bi{max-width:540px;margin:auto;background:#000;color:#fff;border:2px solid #fff;outline:2px solid #000;display:flex;gap:10px;align-items:center;padding:8px}
+#yt{width:96px;height:54px;flex:0 0 96px;background:#222}#yt iframe{width:100%;height:100%}
+.nw{flex:1;min-width:0}#nt{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=range]{padding:0;margin:4px 0 0;accent-color:#fff;border:0}
+.bi button{background:#fff;color:#000;border:0;width:36px;height:36px;cursor:pointer}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="app"></div>
+<div id="bar"><div class="bi"><div id="yt"><div id="pl"></div></div><div class="nw"><div id="nt">-</div><input type="range" id="sk" value="0"></div><button id="tg"></button><button id="nx"></button></div></div>
+<div id="nav"><button data-t="home" id="n1"></button><button data-t="search" id="n2"></button><button data-t="account" id="n3"></button></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sv=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
+const I={home:sv('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'),search:sv('<path d="M10 3a7 7 0 105 12l5 5 2-2-5-5A7 7 0 0010 3zm0 3a4 4 0 110 8 4 4 0 010-8z"/>'),user:sv('<path d="M12 3a5 5 0 110 10 5 5 0 010-10zM4 21c0-5 4-7 8-7s8 2 8 7z"/>'),clock:sv('<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6l5 3 1-1.6-4-2.4z"/>'),x:sv('<path d="M5 3L3 5l7 7-7 7 2 2 7-7 7 7 2-2-7-7 7-7-2-2-7 7z"/>'),play:sv('<path d="M6 3l15 9-15 9z"/>'),pause:sv('<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>'),next:sv('<path d="M4 3l12 9-12 9zM17 3h4v18h-4z"/>'),verify:sv('<path d="M12 1l3 2 3.5-.2 1.2 3.3 3 1.9-1 3.4 1 3.4-3 1.9-1.2 3.3L15 21l-3 2-3-2-3.5.2-1.2-3.3-3-1.9 1-3.4-1-3.4 3-1.9 1.2-3.3L9 3z"/><path d="M7 12l3.5 3.5L17 9" stroke="#fff" fill="none" stroke-width="2.5"/>')};
+$('#n1').innerHTML=I.home;$('#n2').innerHTML=I.search;$('#n3').innerHTML=I.user;$('#nx').innerHTML=I.next;$('#tg').innerHTML=I.pause;
+const api=(u,m='GET',b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j});
+const rd=(f,m=320)=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL(f.type==='image/png'?'image/png':'image/jpeg',.8))};i.src=URL.createObjectURL(f)});
+let S={cfg:{},me:null,tab:'home',items:[],list:[],cur:-1,q:'',sug:[],mode:'idle'};
+const logo=c=>`<div class="logo ${c||''}">${S.cfg.logo?`<img src="${E(S.cfg.logo)}">`:I.play}</div>`;
+
+// background grid + kotak jatuh
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,cols=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;cols=Array.from({length:Math.ceil(W/24)},()=>({y:Math.random()*H,v:.4+Math.random()*1.4,s:4+Math.random()*6}))}
+function dr(){cx.clearRect(0,0,W,H);cx.strokeStyle='rgba(0,0,0,.08)';cx.beginPath();for(let i=0;i<W;i+=24){cx.moveTo(i,0);cx.lineTo(i,H)}for(let j=0;j<H;j+=24){cx.moveTo(0,j);cx.lineTo(W,j)}cx.stroke();cx.fillStyle='#000';cols.forEach((c,i)=>{c.y+=c.v;if(c.y>H+20)c.y=-20;cx.fillRect(i*24+(24-c.s)/2,c.y,c.s,c.s)});requestAnimationFrame(dr)}
+rs();dr();onresize=rs;
+
+// player
+let yp=null,yr=false,pend=null,tm;
+window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player('pl',{height:'54',width:'96',playerVars:{playsinline:1,controls:0,rel:0},events:{onReady:()=>{yr=true;if(pend){yp.loadVideoById(pend);pend=null}},onStateChange:e=>{if(e.data===1){$('#tg').innerHTML=I.pause;clearInterval(tm);tm=setInterval(()=>{const d=yp.getDuration();if(d)$('#sk').value=yp.getCurrentTime()/d*100},500)}else if(e.data===2)$('#tg').innerHTML=I.play;else if(e.data===0)play(S.cur+1)},onError:()=>setTimeout(()=>play(S.cur+1),600)}})};
+$('#tg').onclick=()=>yr&&(yp.getPlayerState()===1?yp.pauseVideo():yp.playVideo());
+$('#nx').onclick=()=>play(S.cur+1);
+$('#sk').oninput=e=>yr&&yp.seekTo(e.target.value/100*yp.getDuration(),true);
+function play(i,list){if(list)S.list=list;if(i<0||i>=S.list.length)return;S.cur=i;const v=S.list[i];$('#bar').classList.add('show');$('#nt').textContent=v.title;yr?yp.loadVideoById(v.videoId):pend=v.videoId;api('/api/history','POST',{item:v}).then(h=>{S.me.history=h;if(S.tab==='search'&&S.mode==='idle')draw()}).catch(()=>{})}
+
+// render
+function render(){document.title=S.cfg.name||'';$('#nav').style.display=S.me?'flex':'none';if(!S.me){$('#bar').classList.remove('show');return auth()}
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===S.tab));({home,search:srch,account:acc,admin:adm})[S.tab]()}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render()});
+
+function auth(){let reg=false;
+const d=()=>{$('#app').innerHTML=`<div class="pad c" style="padding-top:50px">${logo('big')}<h1>${E(S.cfg.name)}</h1><div class="tabs"><button id="t1" class="${reg?'':'on'}">Masuk</button><button id="t2" class="${reg?'on':''}">Daftar</button></div><input id="u" placeholder="username" autocapitalize="none"><input id="p" type="password" placeholder="password"><button class="btn" id="go">${reg?'Daftar':'Masuk'}</button><div class="or">— atau —</div><div id="g"></div><div class="err" id="er"></div></div>`;
+$('#t1').onclick=()=>{reg=false;d()};$('#t2').onclick=()=>{reg=true;d()};
+$('#go').onclick=()=>api(reg?'/api/register':'/api/login','POST',{username:$('#u').value,password:$('#p').value}).then(m=>{S.me=m;S.tab='home';render()}).catch(e=>$('#er').textContent=e.message);
+const g=$('#g');if(S.cfg.googleClientId&&window.google&&google.accounts){google.accounts.id.initialize({client_id:S.cfg.googleClientId,callback:r=>api('/api/google','POST',{credential:r.credential}).then(m=>{S.me=m;S.tab='home';render()}).catch(e=>$('#er').textContent=e.message)});google.accounts.id.renderButton(g,{theme:'outline',size:'large'})}else g.innerHTML='<button class="btn" disabled style="opacity:.5">Masuk dengan Google</button><small>isi googleClientId di config.js</small>'};
+d();if(S.cfg.googleClientId&&!window.google){const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=d;document.head.appendChild(s)}}
+
+function home(){const c=S.cfg,st=(c.strip||[]).map(E).join(' &nbsp;•&nbsp; ');
+$('#app').innerHTML=`<div class="top">${logo()}</div><div class="strip"><div class="mq"><span>${st}</span><span>${st}</span><span>${st}</span><span>${st}</span></div></div><div class="bn">${(c.banners||[]).map(b=>`<div class="banner" style="${b.img?`background-image:url('${E(b.img)}')`:''}"><i></i><div class="bt"><b>${E(b.title)}</b><small>${E(b.text)}</small></div></div>`).join('')}</div><div class="gen">${(c.genres||[]).map(g=>`<button class="box g" data-g="${E(g)}">${E(g)}</button>`).join('')}</div>`;
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.tab='search';render();go(b.dataset.g+' lagu')})}
+
+function srch(){$('#app').innerHTML=`<div class="pad"><div class="sb box">${I.search}<input id="q" placeholder="cari music/lirik" value="${E(S.q)}"></div><div id="sr"></div></div>`;
+const q=$('#q');let t;q.oninput=()=>{S.q=q.value;S.mode='idle';clearTimeout(t);t=setTimeout(()=>q.value.trim()?api('/api/suggest?q='+encodeURIComponent(q.value)).then(r=>{S.sug=r;if(S.mode==='idle')draw()}).catch(()=>{}):(S.sug=[],draw()),250);draw()};
+q.onkeydown=e=>e.key==='Enter'&&q.value.trim()&&go(q.value.trim());draw()}
+function row(v,i,l){return`<div class="box it" data-i="${i}" data-l="${l}"><img src="${E(v.thumbnail)}"><div class="i"><b>${E(v.title)}</b><small>${E(v.channelName)}${v.duration?' • '+E(v.duration):''}</small></div><div class="ic">${I.play}</div></div>`}
+function draw(){const r=$('#sr');if(!r)return;
+if(S.mode==='res'){r.innerHTML=S.items.length?S.items.map((v,i)=>row(v,i,'items')).join(''):'<p class="c pad">Tidak ada hasil</p>';r.querySelectorAll('.it').forEach(e=>e.onclick=()=>play(+e.dataset.i,S.items));return}
+const h=(S.me.history||[]).slice(0,6),sg=S.q.trim()?S.sug:S.cfg.suggest||[];
+r.innerHTML=(h.length?'<h3>Riwayat</h3>'+h.map((v,i)=>`<div class="hr" data-h="${i}">${I.clock}<span>${E(v.title)}</span><b data-x="${E(v.videoId)}">${I.x}</b></div>`).join(''):'')+(sg.length?'<h3>Saran</h3>'+sg.map(s=>`<div class="hr" data-s="${E(s)}">${I.search}<span>${E(s)}</span></div>`).join(''):'');
+r.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>play(+e.dataset.h,S.me.history));
+r.querySelectorAll('[data-x]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();api('/api/history?id='+e.dataset.x,'DELETE').then(x=>{S.me.history=x;draw()})});
+r.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{$('#q').value=e.dataset.s;go(e.dataset.s)})}
+function go(q){S.q=q;S.mode='res';const i=$('#q');if(i)i.value=q;$('#sr').innerHTML='<p class="c pad">Mencari...</p>';api('/api/search?q='+encodeURIComponent(q)).then(r=>{S.items=r.items;draw()}).catch(e=>$('#sr').innerHTML=`<p class="c pad">${E(e.message)}</p>`)}
+
+function acc(){const u=S.me;
+$('#app').innerHTML=`<div class="pad c" style="padding-top:30px"><div class="av" id="av">${u.avatar?`<img src="${E(u.avatar)}">`:I.user}</div><h2>${E(u.username)}${u.role==='owner'?I.verify:''}</h2><small>${u.role}</small><div class="row"><button class="btn" id="eu">Username</button><button class="btn" id="ep">Password</button></div>${u.role!=='user'?'<button class="btn" id="ad">Admin Panel</button>':''}<input type="file" id="f" accept="image/*" hidden></div><div class="pad"><h3>Riwayat Dengar</h3><div id="hl">${(u.history||[]).map((v,i)=>`<div class="hr" data-h="${i}">${I.clock}<span>${E(v.title)}</span></div>`).join('')||'<small>Belum ada</small>'}</div><br><button class="btn" id="lo">Keluar</button></div>`;
+const up=b=>api('/api/profile','POST',b).then(m=>{S.me=m;acc()}).catch(e=>alert(e.message));
+$('#av').onclick=()=>$('#f').click();$('#f').onchange=async e=>e.target.files[0]&&up({avatar:await rd(e.target.files[0],256)});
+$('#eu').onclick=()=>{const n=prompt('Username baru');n&&up({username:n})};$('#ep').onclick=()=>{const n=prompt('Password baru (min 6)');n&&up({password:n})};
+if($('#ad'))$('#ad').onclick=()=>{S.tab='admin';render()};
+document.querySelectorAll('[data-h]').forEach(e=>e.onclick=()=>play(+e.dataset.h,S.me.history));
+$('#lo').onclick=()=>api('/api/logout','POST').then(()=>{S.me=null;S.tab='home';render()})}
+
+function adm(){const c=S.cfg,b=[0,1,2,3,4].map(i=>({...(c.banners||[])[i]}));let lg=c.logo||'';
+$('#app').innerHTML=`<div class="pad"><button class="btn sm" id="bk">Kembali</button><h3>Admin Panel</h3><h3>Logo web</h3><input type="file" id="lg" accept="image/*"><h3>Strip (pisahkan dengan •)</h3><input id="st" value="${E((c.strip||[]).join(' • '))}"><h3>Banner (5)</h3>${b.map((x,i)=>`<div class="box p"><input data-k="title" data-i="${i}" placeholder="judul" value="${E(x.title)}"><input data-k="text" data-i="${i}" placeholder="teks" value="${E(x.text)}"><input type="file" data-f="${i}" accept="image/*"></div>`).join('')}<button class="btn" id="sv">Simpan</button><h3>Buat Akun</h3><div class="box p"><input id="nu" placeholder="username"><input id="np" placeholder="password"><select id="nr"><option>user</option><option>admin</option>${S.me.role==='owner'?'<option>owner</option>':''}</select><button class="btn" id="cu">Buat</button></div></div>`;
+$('#bk').onclick=()=>{S.tab='account';render()};
+$('#lg').onchange=async e=>e.target.files[0]&&(lg=await rd(e.target.files[0],160));
+document.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>b[e.dataset.i][e.dataset.k]=e.value);
+document.querySelectorAll('[data-f]').forEach(e=>e.onchange=async()=>e.files[0]&&(b[e.dataset.f].img=await rd(e.files[0],700)));
+$('#sv').onclick=()=>api('/api/admin/site','POST',{logo:lg,strip:$('#st').value.split(/\s*•\s*|,/).map(x=>x.trim()).filter(Boolean),banners:b}).then(r=>{S.cfg={...S.cfg,...r};alert('Tersimpan')}).catch(e=>alert(e.message));
+$('#cu').onclick=()=>api('/api/admin/user','POST',{username:$('#nu').value,password:$('#np').value,role:$('#nr').value}).then(()=>{alert('Akun dibuat');$('#nu').value=$('#np').value=''}).catch(e=>alert(e.message))}
+
+(async()=>{S.cfg=await api('/api/config');try{S.me=await api('/api/me')}catch(_){}render()})();
+</script></body></html>
