@@ -1,1 +1,0 @@
-{"name":"bayu music","version":"3.0.0","main":"server.js","scripts":{"start":"node server.js"},"dependencies":{"@neondatabase/serverless":"^1.0.0","@gradio/client":"^1.8.0","@napi-rs/canvas":"^0.1.60","axios":"^1.7.0","express":"^4.19.2"}}
