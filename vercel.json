@@ -1,1 +1,0 @@
-{"version": 2, "builds": [{"src": "server.js", "use": "@vercel/node", "config": {"includeFiles": ["public/*", "config.js", "auralys-poster.js", "deepseek.js", "fonts/**"], "maxDuration": 60}}, {"src": "public/media/**", "use": "@vercel/static"}], "routes": [{"src": "/media/(.*)", "dest": "/public/media/$1"}, {"src": "/(.*)", "dest": "server.js"}]}
